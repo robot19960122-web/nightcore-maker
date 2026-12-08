@@ -1,0 +1,23 @@
+{
+  "title": "Nightcore Maker Refunds and Cancellation",
+  "description": "Stop subscription renewal or request a refund for a charge.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "Use the information below to stop your next renewal or ask the owner to review a payment.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Stop the next renewal",
+      "body": "Cancel from your [account](/account/) before your renewal date. You can use the subscription through the end of the period you already paid for."
+    },
+    {
+      "id": "refund",
+      "title": "Request a refund",
+      "body": "Send a message through the [contact form](/contact/) with the purchase email, receipt reference and reason for your request. If a paid feature cannot be delivered, the payment will be refunded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

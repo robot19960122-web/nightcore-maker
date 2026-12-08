@@ -1,0 +1,43 @@
+{
+  "title": "Nightcore Maker Contact",
+  "description": "Get help with a file, an export, a subscription or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use the form to send a message. Include an email address where the owner can reply after reviewing your request.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio-help",
+      "title": "A file or export issue",
+      "body": "For help with the [song editor](/), include your device, browser, audio file format, and what went wrong. If the pitch sounds wrong, describe the change you expected, in semitones if you know it."
+    },
+    {
+      "id": "requests",
+      "title": "Billing and privacy requests",
+      "body": "Leave out passwords, payment card details and original recordings.",
+      "items": [
+        {
+          "title": "Billing",
+          "body": "Include the purchase email, the receipt reference and the charge you’re asking about. For refund requests, see [refunds and cancellation](/refund/)."
+        },
+        {
+          "title": "Privacy",
+          "body": "Say which information you want to access, correct or delete."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What support cannot do",
+      "body": "The owner cannot retrieve a download deleted from your device or grant permission to use someone else’s music."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact",
+    "author": {
+      "@type": "Organization",
+      "name": "Nightcore Maker"
+    }
+  }
+}

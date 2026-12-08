@@ -1,0 +1,176 @@
+{
+  "title": "Nightcore Maker Pricing",
+  "description": "Compare Nightcore Maker pricing for batch audio edits, reusable recipes and multiple versions per track.",
+  "h1": "Nightcore Maker Pricing",
+  "heroText": "Nightcore Maker pricing is for creators who edit groups of tracks or want to reuse the same settings across projects.",
+  "ctas": [
+    {
+      "label": "Edit one track for free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Choose Maker monthly",
+      "href": "/checkout/",
+      "primary": false,
+      "action": "checkout",
+      "product": "maker"
+    },
+    {
+      "label": "Choose Maker yearly",
+      "href": "/checkout/",
+      "primary": false,
+      "action": "checkout",
+      "product": "maker_yearly"
+    },
+    {
+      "label": "Choose Studio monthly",
+      "href": "/checkout/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Choose Studio yearly",
+      "href": "/checkout/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio_yearly"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "Monthly or yearly billing.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. For a one-off edit. Compare the original and the edit, then export the full track as MP3 or WAV."
+        },
+        {
+          "title": "Maker",
+          "body": "$5 a month. Recommended for creators who apply the same edit to groups of songs and want to save settings for the next batch."
+        },
+        {
+          "title": "Maker (yearly)",
+          "body": "$4.17 a month on average; billed $50 yearly. Save 16.7% compared with paying monthly for a year."
+        },
+        {
+          "title": "Studio",
+          "body": "$10 a month. For creators with bigger batches who need two versions of the same source, such as a softer lift and a higher, faster edit."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$8.33 a month on average; billed $100 yearly. Save 16.7% compared with paying monthly for a year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plan limits",
+      "body": "The same limits apply whether you pay monthly or yearly.",
+      "table": {
+        "caption": "Batch editing and saved settings",
+        "columns": [
+          "Feature",
+          "Free",
+          "Maker",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Tracks per batch",
+              "No batches",
+              "10",
+              "30"
+            ]
+          },
+          {
+            "cells": [
+              "Batch outputs per month",
+              "No batch outputs",
+              "100",
+              "400"
+            ]
+          },
+          {
+            "cells": [
+              "Stored recipes",
+              "No stored recipes",
+              "5",
+              "20"
+            ]
+          },
+          {
+            "cells": [
+              "Versions per track in a batch",
+              "Not applicable",
+              "1",
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Secure checkout. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my subscription renew automatically?",
+      "answer": "Yes. Your subscription renews at the end of the billing period unless you stop renewal."
+    },
+    {
+      "question": "When does access end after I cancel?",
+      "answer": "Access continues until the end of the paid period. Cancel renewal from your [account](/account/)."
+    },
+    {
+      "question": "How do I ask for a refund?",
+      "answer": "Follow the [refund request instructions](/refund/) and include the receipt reference so the owner can find the charge."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://site.example/pricing/",
+        "name": "Nightcore Maker Pricing"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my subscription renew automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Your subscription renews at the end of the billing period unless you stop renewal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does access end after I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Access continues until the end of the paid period. Cancel renewal from your account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ask for a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Follow the refund request instructions and include the receipt reference so the owner can find the charge."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

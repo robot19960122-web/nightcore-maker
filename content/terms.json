@@ -1,0 +1,28 @@
+{
+  "title": "Nightcore Maker Terms",
+  "description": "Read the terms for using the editor and buying a subscription.",
+  "h1": "Terms",
+  "heroText": "These terms cover the editor and paid subscriptions. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-audio",
+      "title": "Use audio you may edit",
+      "body": "Only use tracks you own or have permission to edit. Creating an export does not give you rights to publish or distribute the source recording or the edit."
+    },
+    {
+      "id": "subscription",
+      "title": "Subscription terms",
+      "body": "Paid access is subject to the limits on the [pricing page](/pricing/). Subscriptions renew on the billing cycle you select unless you cancel; see [refunds and cancellation](/refund/) for how to stop renewal or request a refund."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms",
+    "author": {
+      "@type": "Organization",
+      "name": "Nightcore Maker"
+    }
+  }
+}

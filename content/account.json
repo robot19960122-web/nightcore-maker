@@ -1,0 +1,23 @@
+{
+  "title": "Nightcore Maker Account",
+  "description": "Check your plan, current billing period and batch usage.",
+  "h1": "Account",
+  "heroText": "See your subscription status and check your batch usage before starting another group of tracks.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "billing-period",
+      "title": "Billing period",
+      "body": "Check when your current period ends and whether it is set to renew. For details on stopping a renewal or disputing a charge, see [refunds and cancellation](/refund/)."
+    },
+    {
+      "id": "usage",
+      "title": "Plan usage",
+      "body": "Check batch output usage and stored recipes here. If your next project needs a larger batch or another version per track, [compare plan limits](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

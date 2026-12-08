@@ -1,0 +1,33 @@
+{
+  "title": "Nightcore Maker Privacy",
+  "description": "See what stays on your device and what information is used for sign-in, subscriptions and support.",
+  "h1": "Privacy",
+  "heroText": "This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "local-audio",
+      "title": "Your audio files",
+      "body": "The [free song editor](/) processes your audio in your browser. It does not upload the source track or the exported audio."
+    },
+    {
+      "id": "account-data",
+      "title": "Sign-in and billing",
+      "body": "Sign-in information identifies your account. Checkout uses a payment provider to process payment; subscription status and usage records are used to apply your plan’s access and limits."
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Support and privacy",
+      "body": "Messages sent through the [contact form](/contact/) are used to handle requests. Use that form to ask about access to, correction of or deletion of your personal information."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy",
+    "author": {
+      "@type": "Organization",
+      "name": "Nightcore Maker"
+    }
+  }
+}

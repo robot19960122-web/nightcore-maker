@@ -1,0 +1,1033 @@
+{
+  "title": "Nightcore Maker – Turn a Song into Nightcore",
+  "description": "Speed up a song and raise its pitch in your browser. Compare the original and save the full track as MP3 or WAV.",
+  "brandName": "Nightcore Maker",
+  "domain": "nightcore-maker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Nightcore Maker: Speed Up Your Song for Free",
+    "description": "Nightcore Maker lets you compare the original and nightcore edit at the same spot, then save the full track for free. No account needed.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Nightcore Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:790db722c1f8e49bec3c62679024d154cdf8b3000d3ebb9a92a90c8c0a31617c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Nightcore Maker Pricing",
+    "description": "Compare Nightcore Maker pricing for batch audio edits, reusable recipes and multiple versions per track.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "87af3a4b705a6f3c36cd7c08cb118c635f51ca34c69ee167c6fcaad862d08d50",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:928c850abfa7f248e727e826cc801641d6872778095349ab9c8218acafd438a6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "Nightcore Maker: About the Tool",
+    "description": "How Nightcore Maker turns a recording into a nightcore edit, what can get in the way, and how to report an audio problem.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9a47dc94f64818ec8007fcec9edd103783c3d9392b198d6a6856a8d0a6edf82e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:37bb5cbe9ca2b38225735fadea7e00748777e1d1c072343f48f972c710cf0645",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Nightcore Maker Contact",
+    "description": "Get help with a file, an export, a subscription or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7b902963a8275f8063de853bcd97f11863e40dee5c5e64d23b15b15573d97e98",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:85fb6e99508e54fbb628e72f950dcc396a94dd3583d189e45cef0bb2e3626313",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Nightcore Maker Privacy",
+    "description": "See what stays on your device and what information is used for sign-in, subscriptions and support.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "49eedff22a7daa12baa12b93a227a7be5fc4c8357cdd4dda3db904dff3e4cbf0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:bc962c8d671aa0a2f25fdf58444574684415cc31c6ecfb5ecc6eb852e3f18521",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Nightcore Maker Terms",
+    "description": "Read the terms for using the editor and buying a subscription.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "87fc0c1a2e2158a6703a1b042a8ab0f80639b4e187f89a6a4ff13a00c6f6e40e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a56e6c56d2caacf585dacea104a1039e33cd631c1e909fee10fe3af26400ab3a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Nightcore Maker Refunds and Cancellation",
+    "description": "Stop subscription renewal or request a refund for a charge.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds and Cancellation",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2e2740947adc0f04d179847d59b1201c2508c7f954b34b061ccae90bed29c269",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:dd268c0d806f89bc16813a4f5b757f69d6c3b5551f149e0948d114ef40e0fd74",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/checkout/",
+    "contentKey": "checkout",
+    "title": "Nightcore Maker Checkout",
+    "description": "Review your selected plan and check whether your payment has been confirmed.",
+    "index": false,
+    "canonical": "/checkout/",
+    "navLabel": "Checkout",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/checkout/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "078eade03fe10b93998aa108b03b6f71d1c9d414032d8f29d9a7fa46ac6e8d59",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f7062d423e5aa24b18fc46043d0b7553029eb2221d8ef6310e5cdf7313bb7b27",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  }
+],
+  "nav": [
+  {
+    "label": "Nightcore Maker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f6eaf0",
+  "surface": "#fff8fb",
+  "text": "#26131d",
+  "accent": "#971641",
+  "font": "Public Sans, sans-serif"
+},
+  "visual": {
+  "radiusFamily": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 750,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#f6eaf0",
+    "surface": "#fff8fb",
+    "text": "#26131d",
+    "accent": "#971641",
+    "secondary": "#53152e",
+    "gradient": {
+      "angle": 150,
+      "from": "#ebd1db",
+      "to": "#daaabc"
+    },
+    "font": "Public Sans, sans-serif",
+    "headingFont": "Urbanist, sans-serif"
+  },
+  "variantDefaults": {
+    "tool": "",
+    "button": "",
+    "upload": "Upload area: 2px visible dashed edge and Choose audio file b",
+    "slider": "Slider: 6px track, 20px thumb, 44px target, visible output,",
+    "input": "Text input: 2px border, labeled, hover tint, focus ring, inv",
+    "select": "Select dropdown: custom chevron, 2px edge, hover tint, focus",
+    "primary": "Primary button: solid accent, 48px, hover and active deepen,",
+    "secondary": "Secondary button: outlined 48px, hover and active tint, focu",
+    "disabled": "Not-ready disabled button: same shape, lower contrast, aria-",
+    "legal": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.1
+    },
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.75,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The same beat, played faster",
+    "lede": "Open a song, hear it faster and higher at the same point, and save the full edit."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "莓红场上的左齐标题"
+      },
+      {
+        "type": "tool",
+        "variant": "同源轨尺，先选曲再展开",
+        "capability": "nightcore"
+      },
+      {
+        "type": "row",
+        "collapse": "stack",
+        "children": [
+          {
+            "type": "steps",
+            "source": "listen",
+            "span": 8
+          },
+          {
+            "type": "media",
+            "source": "listen",
+            "span": 4
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "prose",
+            "source": "speed-and-pitch"
+          },
+          {
+            "type": "media",
+            "source": "speed-and-pitch"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "formats-and-errors"
+      },
+      {
+        "type": "steps",
+        "source": "check-the-result"
+      },
+      {
+        "type": "prose",
+        "source": "batch-offer"
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "actions",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "trust"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "method"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "prose",
+          "source": "operator"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "发送真实联系表单"
+        },
+        {
+          "type": "prose",
+          "source": "audio-help"
+        },
+        {
+          "type": "prose",
+          "source": "requests"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "rail",
+          "children": [
+            {
+              "type": "prose",
+              "source": "local-audio"
+            },
+            {
+              "type": "prose",
+              "source": "account-data"
+            },
+            {
+              "type": "prose",
+              "source": "privacy-requests"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "your-audio"
+        },
+        {
+          "type": "prose",
+          "source": "subscription"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "cancel"
+        },
+        {
+          "type": "prose",
+          "source": "refund"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/sign-in/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "恢复订阅的真实登录"
+        },
+        {
+          "type": "prose",
+          "source": "missing-plan"
+        },
+        {
+          "type": "prose",
+          "source": "free-editor"
+        },
+        {
+          "type": "tool",
+          "variant": "折叠式免费单曲入口，打开复用 Classic 1.25× 编辑器，不影响登录",
+          "capability": "nightcore"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "statusStrip",
+          "source": "billing-period"
+        },
+        {
+          "type": "dataGrid",
+          "source": "usage"
+        },
+        {
+          "type": "tool",
+          "variant": "折叠式单曲编辑，默认 Classic 1.25×，不扣批量额度",
+          "capability": "nightcore"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/checkout/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "source": "order"
+        },
+        {
+          "type": "statusStrip",
+          "source": "payment-status"
+        },
+        {
+          "type": "prose",
+          "source": "order-help"
+        },
+        {
+          "type": "prose",
+          "source": "single-track"
+        },
+        {
+          "type": "tool",
+          "variant": "折叠式单曲编辑，默认 Classic 1.25× 和 MP3，可独立于订单操作",
+          "capability": "nightcore"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "nightcore",
+    "title": "Nightcore Maker",
+    "jtbd": "Read a local audio file, audition original and linked speed-and-pitch versions at the same source position, and export the full transformed track as MP3 or WAV in the browser.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Choose audio file",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "3-minute stereo song, about 15 MB as WAV"
+        }
+      },
+      {
+        "id": "speed",
+        "kind": "number",
+        "label": "Speed",
+        "required": true
+      },
+      {
+        "id": "position",
+        "kind": "number",
+        "label": "Source position",
+        "help": "Seek within the original track in seconds."
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Export format",
+        "options": [
+          {
+            "value": "wav",
+            "label": "WAV"
+          },
+          {
+            "value": "mp3",
+            "label": "MP3"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Nightcore track",
+      "description": "同一源位置可切换两种播放版本；时长为源时长除以速率，半音为 12 log2(rate)。默认 1.25×，速率 1–2。定位控制使用 #position，暂停时刻度显示精确到两位小数的当前版本秒数，格式为 Original time: 2.00 s 或 Nightcore time: 1.60 s；比较切换不得重置定位。导出始终从头到尾，状态显示文件名和时长。"
+    },
+    "acceptance": [
+      {
+        "id": "whole-wav",
+        "given": {
+          "speed": "1.25",
+          "position": "2"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "3.20 s"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Original"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Original time: 2.00 s"
+          },
+          {
+            "do": "click",
+            "target": "Nightcore"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Nightcore time: 1.60 s"
+          },
+          {
+            "do": "click",
+            "target": "Original"
+          },
+          {
+            "do": "click",
+            "target": "Play"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "Pause"
+          },
+          {
+            "do": "click",
+            "target": "Nightcore"
+          },
+          {
+            "do": "click",
+            "target": "Play"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "Pause"
+          },
+          {
+            "do": "download",
+            "target": "Download Nightcore WAV",
+            "minBytes": 10000,
+            "type": "wav",
+            "minSeconds": 3.1
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "whole-mp3",
+        "given": {
+          "speed": "1.25"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "3.20 s"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "More options"
+          },
+          {
+            "do": "select",
+            "target": "#format",
+            "value": "mp3"
+          },
+          {
+            "do": "download",
+            "target": "Download Nightcore MP3",
+            "minBytes": 10000,
+            "type": "mp3",
+            "minSeconds": 3.1
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "本地解码和试听，工作线程变速并写 WAV 或调用经许可证核实的固定版本本地 MP3 编码库；不提交音频或文件名。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Read a local audio file, audition original and linked speed-and-pitch versions at the same source position, and export the full transformed track as MP3 or WAV in the browser."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "78422464bc27f2263ab3c1df53e4b5e2191454848caaae42e7f9f9dd18413ea4",
+  "assetPlan": [
+  {
+    "path": "/images/vocal-listen.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "A singer at a recording microphone",
+    "source": "https://images.pexels.com/photos/8412351/pexels-photo-8412351.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-woman-wearing-a-leather-jacket-and-headphones-singing-8412351/",
+    "license": "pexels-license",
+    "attribution": "ANTONI SHKRABA production via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "listen",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/record-speed.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "A record on a turntable",
+    "source": "https://images.pexels.com/photos/5764288/pexels-photo-5764288.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/photo-of-playing-vinyl-record-5764288/",
+    "license": "pexels-license",
+    "attribution": "Miguel Á. Padriñán via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "speed-and-pitch",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/home-hero.png",
+    "subject": "hero figure depicting the product's core outcome",
+    "purpose": "",
+    "alt": "illustration of the product's core outcome",
+    "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+    "license": "pexels-license",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tracks-per-batch.svg",
+    "subject": "Tracks per batch",
+    "purpose": "",
+    "alt": "Tracks per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Tracks per batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/batch-outputs-per-month.svg",
+    "subject": "Batch outputs per month",
+    "purpose": "",
+    "alt": "Batch outputs per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Batch outputs per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/stored-recipes.svg",
+    "subject": "Stored recipes",
+    "purpose": "",
+    "alt": "Stored recipes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Stored recipes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/versions-per-track-in-a-batch.svg",
+    "subject": "Versions per track in a batch",
+    "purpose": "",
+    "alt": "Versions per track in a batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Versions per track in a batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F6EAF0;--surface:#FFF8FB;--text:#26131D;--accent:#971641;--stage:#53152E;--display:Urbanist,sans-serif;--font:'Public Sans',sans-serif;--edge:#876575;--radius:8px;--gutter:16px;--container:1120px;--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;--sp-5:64px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 var(--font)}.container{width:min(calc(100% - 2 * var(--gutter)),var(--container));margin-inline:auto}.stage{background:var(--stage);color:var(--surface)}.workspace{background:var(--surface);color:var(--text);border-radius:16px;padding:24px;overflow-wrap:anywhere}h1,h2,h3,.lead{text-wrap:balance}p,li,figcaption{text-wrap:pretty}h1,h2,h3{font:750 40px/1.05 var(--display)}h1{font-size:clamp(40px,6vw,64px)}h3{font-size:28px}small,figcaption{font-size:14px}button,input,select,textarea{font:inherit}button,.button,select{min-height:48px;border-radius:8px;border:2px solid var(--accent);padding:8px 16px;background:var(--surface);color:var(--accent)}button:hover,.button:hover,select:hover,input:hover,textarea:hover{background:#ECD4DF}button:active,.button:active,select:active{background:#D7ACBF}.primary{background:var(--accent);color:white}.primary:hover{background:#7E1537}.primary:active,.drop.is-dragover .primary{background:#62102A;color:white}:is(button,input,select,textarea,a,summary):focus-visible,.file:focus-within .button{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 3px white}:is(button,input,select,textarea):disabled,[aria-disabled=true]{opacity:.6;cursor:not-allowed}input,select,textarea{border:2px solid var(--edge);accent-color:var(--accent)}.select-wrap{position:relative;display:inline-grid}.select-wrap::after{content:'';position:absolute;right:16px;top:calc(50% - 5px);width:8px;height:8px;transform:rotate(45deg);border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);pointer-events:none}select{appearance:none;padding-right:40px}input[type=range]{appearance:none;width:100%;height:44px;border:0;background:transparent}input[type=range]::-webkit-slider-runnable-track{background:var(--edge);height:6px;border-radius:3px}input[type=range]::-moz-range-track{background:var(--edge);height:6px;border-radius:3px}input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);margin-top:-7px}input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--accent)}input[type=range]:hover::-webkit-slider-thumb{background:#7E1537;outline:3px solid #D7ACBF}input[type=range]:hover::-moz-range-thumb{background:#7E1537;outline:3px solid #D7ACBF}input[type=range]:active::-webkit-slider-thumb{background:#62102A}input[type=range]:active::-moz-range-thumb{background:#62102A}.drop{border:2px dashed var(--edge);padding:24px}.drop.is-dragover{border-style:solid;background:#ECD4DF}.play[data-playing=true]{background:#F2C9D9;color:var(--stage)}.play[data-playing=true]:hover{background:#E5AAC2}.play[data-playing=true]:active{background:#D7ACBF}.readout{font-variant-numeric:tabular-nums}[data-state^=result] [data-arriving=true]{animation:arrive 150ms ease-out}.table-wrap{overflow:auto;max-width:100%}@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:760px){.workspace,.drop{padding:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "nightcore"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Urbanist:wght@400;700&display=swap"],
+  "ogImage": "/images/home-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Nightcore Maker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Checkout",
+        "href": "/checkout/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds and Cancellation",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "An independent site run by its owner."
+}

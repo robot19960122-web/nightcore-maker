@@ -1,0 +1,147 @@
+{
+  "title": "Nightcore Maker: Speed Up Your Song for Free",
+  "description": "Nightcore Maker lets you compare the original and nightcore edit at the same spot, then save the full track for free. No account needed.",
+  "h1": "Nightcore Maker: Speed Up a Song",
+  "heroText": "Nightcore Maker lets you try a faster, higher version of a song from your device. Compare both versions at the same point in the song. Save one full track at a time for free, without signing in.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "listen",
+      "title": "What to listen for",
+      "body": "Start with a song you know well. A nightcore preview is easiest to judge when you already know how the singer phrases a line or where the next beat lands.",
+      "steps": [
+        {
+          "title": "Start with a vocal",
+          "body": "Listen to a line with both long notes and quick words. The long notes make the change in register easy to hear; the quick words tell you whether the new pace still leaves the lyrics clear."
+        },
+        {
+          "title": "Find a busy moment",
+          "body": "A chorus with drums and backing vocals is a tougher test than a quiet intro. Listen for whether the kick and snare still feel distinct when the mix gets dense."
+        },
+        {
+          "title": "Judge a transition",
+          "body": "Listen across the move from a verse into a chorus. A single catchy bar can sound good on its own even when the shortened buildup no longer gives the chorus room to land."
+        }
+      ]
+    },
+    {
+      "id": "speed-and-pitch",
+      "title": "Speed, pitch and length",
+      "body": "Speeding up a recording brings the beats closer together, like playing a record faster. See [how audio playback rate works](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/playbackRate).",
+      "items": [
+        {
+          "title": "Read the speed multiplier",
+          "body": "At 1.25× playback speed, five beats pass in the time the original took to play four. A song that started at 100 beats per minute would move to 125."
+        },
+        {
+          "title": "Work out the duration",
+          "body": "Divide the original length by the speed multiplier. For example, a three-minute recording at 1.25× runs for two minutes and 24 seconds. A shorter runtime does not mean the ending was cut off."
+        },
+        {
+          "title": "Hear the difference from tempo editing",
+          "body": "A tempo-only edit tries to keep notes at their original pitch while the beats get closer together. With linked playback, a familiar vocal melody can end up in a higher register instead."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-errors",
+      "title": "Formats and file errors",
+      "body": "Choose the format for where the edit will go next. For the file you open, the encoding inside matters more than the letters at the end of its name; support can vary by browser, as the [web audio codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs) explains.",
+      "items": [
+        {
+          "title": "MP3 for a smaller copy",
+          "body": "Use MP3 for everyday listening or when attachment size matters. It uses lossy compression, which trades some audio detail for a smaller file."
+        },
+        {
+          "title": "WAV for another editing pass",
+          "body": "Choose WAV if you are taking the result into an audio editor and want to avoid another round of lossy compression before that edit."
+        },
+        {
+          "title": "If a file will not open",
+          "body": "Play the file in your usual player first. If it plays there but will not open here, export a fresh copy from that player or an audio editor if it offers that option. Renaming the extension alone does not change the encoding."
+        },
+        {
+          "title": "If the export stalls",
+          "body": "Try a shorter recording to see whether the problem follows the file or the workload. If neither export finishes, include your device and browser in a [message about the error](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "check-the-result",
+      "title": "Check the saved track",
+      "body": "Play the saved copy in the app where you plan to use it. That is a better final check than relying on what you heard during editing.",
+      "steps": [
+        {
+          "title": "Find the saved copy",
+          "body": "Look in your browser’s downloads or your device’s files. If you have several edits of the same song, give each a distinct name before moving it into a music library or video project."
+        },
+        {
+          "title": "Play the end",
+          "body": "Listen through the last phrase and any fade or reverb tail. Check that the player reaches the ending you expect rather than stopping early. This is especially useful when importing into a project with a fixed length."
+        },
+        {
+          "title": "Keep the source handy",
+          "body": "If you decide to make another edit, start from the source recording. Starting from the saved edit compounds the change; encoding an already compressed copy again can also lose more detail."
+        }
+      ]
+    },
+    {
+      "id": "batch-offer",
+      "title": "Making a set?",
+      "body": "Once your single track is saved, [see Maker plans](/pricing/) if you want to reuse the same settings across several songs and take the batch as one ZIP. The batch runs on your device, too."
+    },
+    {
+      "id": "closing",
+      "title": "Try it on your song",
+      "body": "Hear what the change does to a song you know by ear."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a link instead of a file?",
+      "answer": "No. Start with an audio file already saved on your device. The [processing overview](/about/) explains what happens to the file you choose."
+    },
+    {
+      "question": "Can I post the edit publicly?",
+      "answer": "Only if you have the rights or permission you need to share it. Changing how a song sounds does not give you rights to the recording or composition. See the [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Nightcore Maker",
+        "applicationCategory": "MultimediaApplication",
+        "url": "https://site.example/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free single-track export"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use a link instead of a file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Start with an audio file already saved on your device. The processing overview explains what happens to the file you choose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I post the edit publicly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you have the rights or permission you need to share it. Changing how a song sounds does not give you rights to the recording or composition. See the terms of use."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

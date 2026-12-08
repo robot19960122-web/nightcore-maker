@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/home-hero.png",
+    "/images/record-speed.jpg",
+    "/images/vision-manifest.json",
+    "/images/vocal-listen.jpg",
+    "/images/entities/tracks-per-batch.svg",
+    "/images/entities/batch-outputs-per-month.svg",
+    "/images/entities/stored-recipes.svg",
+    "/images/entities/versions-per-track-in-a-batch.svg"
+  ],
+  "missing": []
+}
