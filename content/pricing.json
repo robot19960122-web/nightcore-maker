@@ -8,41 +8,13 @@
       "label": "Edit one track for free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Choose Maker monthly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "maker"
-    },
-    {
-      "label": "Choose Maker yearly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "maker_yearly"
-    },
-    {
-      "label": "Choose Studio monthly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/checkout/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "Monthly or yearly billing.",
+      "body": "Single-track editing is free with no account. Paid batch plans are not available yet. Compare planned monthly and yearly prices below.",
       "items": [
         {
           "title": "Free",
@@ -113,11 +85,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "trust",
-      "title": "Checkout",
-      "body": "Secure checkout. Cancel anytime."
     }
   ],
   "faq": [
@@ -127,7 +94,7 @@
     },
     {
       "question": "When does access end after I cancel?",
-      "answer": "Access continues until the end of the paid period. Cancel renewal from your [account](/account/)."
+      "answer": "Access continues until the end of the paid period. Cancel renewal from your [billing portal](/api/pay/portal)."
     },
     {
       "question": "How do I ask for a refund?",
@@ -172,5 +139,6 @@
         ]
       }
     ]
-  }
+  },
+  "paidPlanStatus": "Coming soon"
 }

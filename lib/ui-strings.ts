@@ -52,3 +52,25 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+export const nightcoreStrings = {
+  editor: 'Nightcore editor', choose: 'Choose audio file', drop: 'or drop a song here',
+  speed: 'Speed', position: 'Source position', hint: 'Your audio stays in this browser.',
+  missing: 'Add an audio file', start: 'Make Nightcore', decoding: 'Reading your audio…',
+  invalid: 'Could not read this file. Try a playable MP3 or WAV.',
+  original: 'Original', nightcore: 'Nightcore', play: 'Play', pause: 'Pause',
+  playError: 'Could not start playback. Try pressing Play again.',
+  time: '{version} time: {seconds} s',
+  duration: 'Nightcore duration', pitch: 'Pitch shift (semitones)',
+  options: 'More options', format: 'Export format', wav: 'WAV', mp3: 'MP3',
+  download: 'Download Nightcore {format}',
+  exporting: 'Preparing the full track…',
+  saved: '{name} — {seconds} s. Download started.',
+  exportError: 'Could not export this track. Try the other format.',
+};
+
+export const chromeStrings = { skip: 'Skip to content', menu: 'Menu' } as const;
+
+export const pricingStrings = { period: 'Billing period', monthly: 'Monthly', yearly: 'Yearly', recommended: 'Recommended', faq: 'Frequently asked questions' } as const;
+
+export const contactStrings = {email:'Reply email', message:'Message', send:'Send message', sending:'Sending…', sent:'Your message was saved.', failed:'Could not send your message. Please try again later.', limited:'Too many messages. Please wait before trying again.'};

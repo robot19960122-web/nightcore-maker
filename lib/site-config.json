@@ -837,7 +837,7 @@
     "privacyNote": "本地解码和试听，工作线程变速并写 WAV 或调用经许可证核实的固定版本本地 MP3 编码库；不提交音频或文件名。"
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Read a local audio file, audition original and linked speed-and-pitch versions at the same source position, and export the full transformed track as MP3 or WAV in the browser."],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Read a local audio file, audition original and linked speed-and-pitch versions at the same source position, and export the full transformed track as MP3 or WAV in the browser."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
@@ -996,10 +996,6 @@
       {
         "label": "Pricing",
         "href": "/pricing/"
-      },
-      {
-        "label": "Checkout",
-        "href": "/checkout/"
       }
     ]
   },

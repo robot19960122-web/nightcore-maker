@@ -252,11 +252,12 @@ export const HEADER_LINKS_MAX = 4;
  * drawer and the actions stay on the row. Each link is the site's own <a> (with its aria-current); every inner page
  * is listed in the Footer, so a link left out of the row is still one click away.
  */
-export function Header({ brand, links, group, actions, menuLabel = "Menu", className }: {
+export function Header({ brand, links, group, actions, mobileActions, menuLabel = "Menu", className }: {
   brand: ReactNode;
   links?: ReactNode;
   group?: HeaderGroup;
   actions?: ReactNode;
+  mobileActions?: ReactNode;
   /** The drawer button's accessible name, in the page's language. */
   menuLabel?: string;
   className?: string;
@@ -282,13 +283,13 @@ export function Header({ brand, links, group, actions, menuLabel = "Menu", class
             </nav>
           ) : null}
           <div className="ss-header-actions">
-            {actions}
+            {actions && <div className="ss-header-desktop-actions">{actions}</div>}
             {all.length || more.length ? (
               <details className="ss-header-menu">
                 <summary aria-label={menuLabel}>
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
                 </summary>
-                <nav className="ss-header-drawer" aria-label={menuLabel}>{all}{Children.toArray(group?.links)}</nav>
+                <nav className="ss-header-drawer" aria-label={menuLabel}>{all}{Children.toArray(group?.links)}{mobileActions}</nav>
               </details>
             ) : null}
           </div>

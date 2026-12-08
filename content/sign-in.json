@@ -3,14 +3,7 @@
   "description": "Sign in to restore access to your subscription and paid editing features.",
   "h1": "Sign In",
   "heroText": "Use the Google account associated with your purchase to restore paid access.",
-  "ctas": [
-    {
-      "label": "Sign in with Google",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "missing-plan",

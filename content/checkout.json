@@ -1,34 +1,10 @@
 {
   "title": "Nightcore Maker Checkout",
-  "description": "Review your selected plan and check whether your payment has been confirmed.",
+  "description": "Paid plans are not available yet. Edit and save a single track for free.",
   "h1": "Checkout",
-  "heroText": "Before paying, check the selected plan, the amount due today, and how often it renews.",
+  "heroText": "Paid plans are coming soon. No payment is needed to edit or save a single track.",
   "ctas": [],
   "sections": [
-    {
-      "id": "order",
-      "title": "Your order",
-      "body": "If no order is shown, [choose a batch plan](/pricing/). Read the [refund and cancellation policy](/refund/) before paying."
-    },
-    {
-      "id": "payment-status",
-      "title": "Payment status",
-      "body": "Returning to this page in your browser does not mean the payment went through.",
-      "items": [
-        {
-          "title": "Payment pending",
-          "body": "Your payment has not been confirmed yet. Do not start another order while this one is pending."
-        },
-        {
-          "title": "Payment confirmed",
-          "body": "Check [your account](/account/) for your plan."
-        },
-        {
-          "title": "Payment failed",
-          "body": "Check for a charge before retrying. If you see one, do not pay again."
-        }
-      ]
-    },
     {
       "id": "order-help",
       "title": "Questions about a charge",

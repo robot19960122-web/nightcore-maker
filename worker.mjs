@@ -1,3 +1,9 @@
+import { checkout } from "./backend/checkout.mjs";
+import { orderStatus } from "./backend/order-status.mjs";
+import { auth, json } from "./backend/auth.mjs";
+const authPaths = new Set(["/api/auth/config", "/api/auth/me", "/api/auth/logout", "/api/auth/google/start", "/api/auth/google/callback"]);
+import { contact } from "./backend/contact.mjs";
+import { authorizeBatch, readPlan } from "./backend/batch.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -114,6 +120,24 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (authPaths.has(new URL(request.url).pathname)) {
+      try { return await auth(request, env); }
+      catch { return json({ error: "auth_unavailable" }, 503); }
+    }
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/pay/plan" || pathname === "/api/batch/authorize") {
+      try { return await (pathname === "/api/pay/plan" ? readPlan : authorizeBatch)(request, env); }
+      catch { return json({ error: "storage_unavailable" }, 503); }
+    }
+    if (pathname === "/api/pay/checkout") {
+      try { return await checkout(request, env); }
+      catch { return json({ error: "checkout_unavailable" }, 503); }
+    }
+    if (pathname === "/api/pay/return") {
+      try { return await orderStatus(request, env); }
+      catch { return json({ error: "storage_unavailable" }, 503); }
+    }
+    if (pathname === "/api/_site/contact") return contact(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

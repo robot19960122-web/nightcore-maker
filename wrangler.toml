@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-2e3b5591-973-nightcore-maker.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "nightcore-maker-preview"
+database_id = "b6e59620-0260-4800-b982-6b91c3b64e15"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "nightcore-maker-production"
+database_id = "f3f8b342-c12c-4395-9d9b-7b8333338edb"
