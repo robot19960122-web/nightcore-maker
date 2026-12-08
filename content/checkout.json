@@ -1,0 +1,31 @@
+{
+  "title": "Nightcore Maker Checkout",
+  "description": "Paid plans are not available yet. Edit and save a single track for free.",
+  "h1": "Checkout",
+  "heroText": "Paid plans are coming soon. No payment is needed to edit or save a single track.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "order-help",
+      "title": "Questions about a charge",
+      "body": "Use the [contact form](/contact/) if you see a charge you cannot match to an order. Include the order reference if available, the date, and the amount. Do not send card details.",
+      "items": [
+        {
+          "title": "Who handles your message",
+          "body": "This is an independent site run by its owner."
+        }
+      ]
+    },
+    {
+      "id": "single-track",
+      "title": "Editing just one track?",
+      "body": "No purchase is needed to [make a nightcore edit](/). Try a stereo file, compare the edit with the original track, and export it as an MP3."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Nightcore Maker Checkout",
+    "url": "https://site.example/checkout/"
+  }
+}

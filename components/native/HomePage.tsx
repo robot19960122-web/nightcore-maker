@@ -1,0 +1,36 @@
+import { Container } from '../Layout.tsx';
+import { SiteHeader, SiteFooter } from '../site/SiteChrome.tsx';
+import { nightcoreStrings } from '../../lib/ui-strings';
+import { NightcoreEditor } from './NightcoreEditor.tsx';
+import type { NativeRouteProps } from './registry.tsx';
+
+export default function HomePage({config,content}: NativeRouteProps) {
+  return <>
+    <SiteHeader config={config} />
+    <main id="main">
+      <div className="stage"><Container>
+        <div className="opening"><div><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></div></div>
+        <NightcoreEditor t={nightcoreStrings} />
+      </Container></div>
+    </main>
+    <SiteFooter config={config} currentPath="/" />
+  </>;
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}

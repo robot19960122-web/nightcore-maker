@@ -1,0 +1,44 @@
+{
+  "title": "Nightcore Maker: About the Tool",
+  "description": "How Nightcore Maker turns a recording into a nightcore edit, what can get in the way, and how to report an audio problem.",
+  "h1": "About Nightcore Maker",
+  "heroText": "Nightcore Maker is for listeners who want to make a nightcore edit of a song they already have without learning a recording studio’s workflow.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How an edit is made",
+      "body": "The browser reads a recording from your device, plays it back faster to raise its pitch, and writes the edited audio to a new file. The recording is not uploaded.",
+      "items": [
+        {
+          "title": "What can get in the way",
+          "body": "The browser needs to be able to read the source encoding, and the device needs enough memory to process the recording."
+        },
+        {
+          "title": "How to check the comparison",
+          "body": "In the [audio tool](/), use a recording with a distinct downbeat after the intro. Compare the versions around that beat; the musical position should carry over even though the elapsed times differ."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "A linked effect",
+      "body": "The tool does not tune the vocal separately from the backing track. If you want to raise the vocal without shifting the instruments, use a multitrack editor and separate recordings."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs the site",
+      "body": "This is an independent site run by its owner. Use the [contact form](/contact/) to describe a problem with your edit; include what you expected to hear and what happened instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Nightcore Maker",
+    "url": "https://site.example/about/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Nightcore Maker"
+    }
+  }
+}

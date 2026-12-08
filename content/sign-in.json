@@ -1,0 +1,23 @@
+{
+  "title": "Nightcore Maker Sign In",
+  "description": "Sign in to restore access to your subscription and paid editing features.",
+  "h1": "Sign In",
+  "heroText": "Use the Google account associated with your purchase to restore paid access.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "missing-plan",
+      "title": "Can’t see your plan?",
+      "body": "Check the email on your receipt against the address you signed in with. If they match but the plan is still missing, [send the receipt reference to support](/contact/)."
+    },
+    {
+      "id": "free-editor",
+      "title": "Editing one song?",
+      "body": "The [free song editor](/) does not require an account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
