@@ -6,8 +6,9 @@ import type { nightcoreStrings } from '@/lib/ui-strings';
 import { useTrackTransport, type TrackVersion } from './useTrackTransport.ts';
 
 export function NightcoreEditor({ t, initialFormat = 'wav' }: { t: typeof nightcoreStrings; initialFormat?: AudioFormat }) {
-  const picker = useRef<HTMLInputElement>(null);
-  const result = useRef<HTMLDivElement>(null);
+  const readingFile = useRef(false);
+  const initialPosition = useRef(0);
+  const [startAt, setStartAt] = useState('0');
   const transport = useTrackTransport();
   const [file, setFile] = useState<File>();
   const [speed, setSpeed] = useState(defaultSpeed);
@@ -25,35 +26,24 @@ export function NightcoreEditor({ t, initialFormat = 'wav' }: { t: typeof nightc
   const duration = buffer ? outputDuration(buffer.duration, speed) : 0;
   const rate = version === 'original' ? 1 : speed;
 
-  function choose(next?: File) {
-    if (!next || locked) return;
-    transport.setBuffer(null);
-    setBuffer(undefined);
-    setFile(next);
-    setFileError('');
-    setPlayError('');
-    setExportStatus('');
-  }
-
-  async function start() {
-    if (!file) { picker.current?.focus(); return; }
-    if (locked) return;
+  async function choose(next?: File) {
+    if (!next || locked || readingFile.current) return;
+    readingFile.current = true;
     setReading(true);
     setFileError('');
-    setExportStatus('');
-    transport.setBuffer(null);
-    setBuffer(undefined);
     try {
-      const decoded = await transport.context().decodeAudioData(await file.arrayBuffer());
+      const decoded = await transport.context().decodeAudioData(await next.arrayBuffer());
+      const nextPeaks = waveform(decoded);
       transport.setBuffer(decoded);
-      setPeaks(waveform(decoded));
+      transport.seek(buffer ? 0 : initialPosition.current, speed);
+      setFile(next);
+      setPeaks(nextPeaks);
       setVersion('nightcore');
+      setPlayError('');
+      setExportStatus('');
       setBuffer(decoded);
-      requestAnimationFrame(() => {
-        if (result.current && result.current.getBoundingClientRect().bottom > window.innerHeight) result.current.scrollIntoView({ block: 'nearest' });
-      });
     } catch { setFileError(t.invalid); }
-    finally { setReading(false); }
+    finally { readingFile.current = false; setReading(false); }
   }
 
   async function download() {
@@ -77,9 +67,9 @@ export function NightcoreEditor({ t, initialFormat = 'wav' }: { t: typeof nightc
   }
 
   return <section id="tool" className="workspace" aria-label={t.editor} data-tool="nightcore" data-tool-id="nightcore" data-capability="nightcore" data-operation="tool-spec" data-state={reading ? 'working' : buffer ? 'success' : fileError ? 'error' : 'idle'}>
-    <div className={`drop${drag ? ' is-dragging' : ''}`} onDragOver={event => { event.preventDefault(); if (!locked) setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={event => { event.preventDefault(); setDrag(false); choose(event.dataTransfer.files[0]); }}>
-      <label htmlFor="source" className="choose" aria-disabled={locked}>{t.choose}</label>
-      <input className="audio-picker" id="source" name="source" data-tool-input="source" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" ref={picker} disabled={locked} onChange={event => { choose(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
+    <div className={`drop${drag ? ' is-dragging' : ''}`} onDragOver={event => { event.preventDefault(); if (!locked) setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={event => { event.preventDefault(); setDrag(false); void choose(event.dataTransfer.files[0]); }}>
+      <label htmlFor="source" className="choose primary" aria-disabled={locked}>{t.choose}</label>
+      <input className="audio-picker" id="source" name="source" data-tool-input="source" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" disabled={locked} onChange={event => { void choose(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
       <span className="file">{file?.name ?? t.drop}</span>
       {fileError && <p role="alert">{fileError}</p>}
     </div>
@@ -88,9 +78,17 @@ export function NightcoreEditor({ t, initialFormat = 'wav' }: { t: typeof nightc
       <input id="speed" name="speed" data-tool-input="speed" type="range" min={minSpeed} max={maxSpeed} step={0.01} value={speed} disabled={locked} onChange={event => { const next = event.currentTarget.valueAsNumber; setSpeed(next); if (version === 'nightcore') transport.changeRate(next); setExportStatus(''); }} />
       <output htmlFor="speed">{speed.toFixed(2)}×</output>
     </div>
-    <button type="button" className="primary" data-tool-primary aria-busy={reading} aria-disabled={!file || locked} onClick={() => void start()}>{reading ? t.decoding : file ? t.start : t.missing}</button>
+    {reading && <p role="status">{t.decoding}</p>}
     <p className="tool-hint">{t.hint}</p>
-    {buffer && <div className="player" data-state="result" data-tool-output ref={result}>
+    {!buffer && <div className="speed-row">
+      <label htmlFor="position">{t.position} (s)</label>
+      <input id="position" name="position" data-tool-input="position" type="number" min="0" step="0.01" value={startAt} onChange={event => {
+        setStartAt(event.currentTarget.value);
+        const seconds = event.currentTarget.valueAsNumber;
+        initialPosition.current = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+      }} />
+    </div>}
+    {buffer && <div className="player" data-state="result" data-tool-output>
       <div className="listen">
         <div className="compare">
           {(['original', 'nightcore'] as const).map(next => <button key={next} type="button" aria-pressed={version === next} onClick={() => { setVersion(next); transport.changeRate(next === 'original' ? 1 : speed); }}>{t[next]}</button>)}
@@ -107,7 +105,7 @@ export function NightcoreEditor({ t, initialFormat = 'wav' }: { t: typeof nightc
       <div className="delivery">
         <dl><div><dt>{t.duration}</dt><dd>{duration.toFixed(2)} s</dd></div><div><dt>{t.pitch}</dt><dd>+{pitchShift(speed).toFixed(2)}</dd></div></dl>
         <details><summary>{t.options}</summary><label htmlFor="format">{t.format}</label><select id="format" name="format" data-tool-input="format" disabled={locked} value={format} onChange={event => { setFormat(event.currentTarget.value as AudioFormat); setExportStatus(''); }}><option value="wav">{t.wav}</option><option value="mp3">{t.mp3}</option></select></details>
-        <button type="button" className="download" aria-busy={progress !== undefined} disabled={locked} onClick={() => void download()}>{progress === undefined ? t.download.replace('{format}', format.toUpperCase()) : t.exporting}</button>
+        <button type="button" className="download" data-tool-primary aria-busy={progress !== undefined} disabled={locked} onClick={() => void download()}>{progress === undefined ? t.download.replace('{format}', format.toUpperCase()) : t.exporting}</button>
         {progress !== undefined && <progress aria-label={t.exporting} max={1} value={progress} />}
         <p role="status">{exportStatus}</p>
       </div>

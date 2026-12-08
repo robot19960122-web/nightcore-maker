@@ -11,8 +11,28 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Recover once per route per tab. A zero history delta reloads the current
+// entry (including query and hash); an asset error never supplies a destination.
+const CHUNK_RELOAD_SCRIPT = `(function(){
+  function recover(){
+    try {
+      var key="shipsite-chunk-reload:"+new URL(document.URL).pathname;
+      if(sessionStorage.getItem(key))return;
+      sessionStorage.setItem(key,"1");
+      history.go(0);
+    } catch(e) {}
+  }
+  addEventListener("error",function(e){
+    var target=e.target;
+    if(!target||(target.tagName!=="SCRIPT"&&target.tagName!=="LINK"))return;
+    var asset=new URL(target.src||target.href||document.URL,document.baseURI);
+    if(asset.origin===new URL(document.URL).origin&&asset.pathname.startsWith("/_next/static/"))recover();
+  },true);
+  addEventListener("unhandledrejection",function(e){
+    var reason=e.reason;
+    if(reason&&(reason.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String(reason.message||""))))recover();
+  });
+})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
