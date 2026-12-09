@@ -3,6 +3,7 @@ import { orderStatus } from "./backend/order-status.mjs";
 import { auth, json } from "./backend/auth.mjs";
 const authPaths = new Set(["/api/auth/config", "/api/auth/me", "/api/auth/logout", "/api/auth/google/start", "/api/auth/google/callback"]);
 import { contact } from "./backend/contact.mjs";
+import { siteEvents, siteEventsReady } from "./backend/site-events.mjs";
 import { authorizeBatch, readPlan } from "./backend/batch.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -137,6 +138,10 @@ export default {
       try { return await orderStatus(request, env); }
       catch { return json({ error: "storage_unavailable" }, 503); }
     }
+    if (pathname === "/api/_site/events") {
+      try { return await siteEvents(request, env); }
+      catch { return new Response(null, { status: 503, headers: { "Cache-Control": "no-store" } }); }
+    }
     if (pathname === "/api/_site/contact") return contact(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -175,6 +180,13 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const page = new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    if (request.method === "GET" && status === 200 && siteEventsReady(env) &&
+        (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      return new HTMLRewriter().on('script[data-landing-path]', {
+        element(script) { script.setAttribute("data-site-events", "enabled"); },
+      }).transform(page);
+    }
+    return page;
   },
 };

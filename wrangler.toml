@@ -67,6 +67,16 @@ binding = "DB"
 database_name = "nightcore-maker-preview"
 database_id = "b6e59620-0260-4800-b982-6b91c3b64e15"
 
+[[env.preview.ratelimits]]
+name = "SITE_EVENT_LIMIT"
+namespace_id = "297301"
+simple = { limit = 30, period = 60 }
+
+[[env.production.ratelimits]]
+name = "SITE_EVENT_LIMIT"
+namespace_id = "297302"
+simple = { limit = 30, period = 60 }
+
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "nightcore-maker-production"
