@@ -2,8 +2,8 @@
   "title": "Nightcore Maker: About the Tool",
   "description": "How Nightcore Maker turns a recording into a nightcore edit, what can get in the way, and how to report an audio problem.",
   "h1": "About Nightcore Maker",
-  "heroText": "Nightcore Maker is for listeners who want to make a nightcore edit of a song they already have without learning a recording studio’s workflow.",
-  "ctas": [],
+  "heroText": "Nightcore Maker turns a song from your device into a faster, higher-pitched edit. Compare the same moment in both versions, then save the full edit as an MP3 or WAV without signing in.",
+  "ctas": [{ "label": "Open the nightcore editor", "href": "/#tool" }],
   "sections": [
     {
       "id": "method",
