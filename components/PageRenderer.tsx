@@ -1,15 +1,16 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
-import { recipeStyles } from "./native/recipe-styles";
+import { recipeStyles } from "./native/recipe-styles.ts";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
+import { SiteEntrance } from "./SiteEntrance";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
-import { nativeRoutes } from "./native/registry";
+import { nativeRoutes } from "./native/registry.tsx";
 
 // Recover once per route per tab. A zero history delta reloads the current
 // entry (including query and hash); an asset error never supplies a destination.
@@ -440,8 +441,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
-      <body data-composition="native-authored">
-        {route.publicExposure === true ? <script defer src="/site-entrance.js" data-landing-path={route.path} /> : null}
+      <body data-composition="native-authored" data-landing-path={route.publicExposure === true ? route.path : undefined} suppressHydrationWarning>
+        {route.publicExposure === true ? <SiteEntrance path={route.path} /> : null}
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}

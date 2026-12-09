@@ -183,8 +183,8 @@ export default {
     const page = new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
     if (request.method === "GET" && status === 200 && siteEventsReady(env) &&
         (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
-      return new HTMLRewriter().on('script[data-landing-path]', {
-        element(script) { script.setAttribute("data-site-events", "enabled"); },
+      return new HTMLRewriter().on('body[data-landing-path]', {
+        element(body) { body.setAttribute("data-site-events", "enabled"); },
       }).transform(page);
     }
     return page;
