@@ -20,7 +20,7 @@ export default function CheckoutPage({config, content}: NativeRouteProps) {
         {content.sections?.map(section => <Section key={section.id} id={section.id} title={section.title}>
           <p><Copy text={section.body ?? ''} /></p>
           {section.items?.map(item => typeof item !== 'string' && <div key={item.title}><h3>{item.title}</h3><p><Copy text={item.body ?? ''} /></p></div>)}
-          {section.id === 'single-track' && <details className="checkout-editor"><summary>{nightcoreStrings.start}</summary><NightcoreEditor t={nightcoreStrings} initialFormat="mp3" /></details>}
+          {section.id === 'single-track' && <details className="checkout-editor"><summary>{nightcoreStrings.start}</summary><NightcoreEditor t={nightcoreStrings} /></details>}
         </Section>)}
       </Container>
     </main>
